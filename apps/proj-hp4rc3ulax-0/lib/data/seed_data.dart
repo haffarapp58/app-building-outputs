@@ -1,0 +1,282 @@
+import 'package:flutter/material.dart';
+
+import '../models/lens_models.dart';
+
+const String currentUserId = 'layan';
+
+final List<Creator> seedCreators = <Creator>[
+  Creator(
+    id: 'layan',
+    name: 'ليان الحربي',
+    handle: '@lens.layan',
+    emoji: '👩🏻‍🎨',
+    bio: 'أطارد الضوء وأحكي قصصًا قصيرة بعدسة صغيرة.',
+    followers: 12800,
+    following: 312,
+    palette: <Color>[Color(0xFFF2A35C), Color(0xFFB8321B)],
+    storyScene: PhotoScene.golden,
+    storyLine: 'آخر ضوء قبل أن ينام البحر.',
+  ),
+  Creator(
+    id: 'noor',
+    name: 'نور الشمري',
+    handle: '@noorlight',
+    emoji: '🌙',
+    bio: 'بورتريه وضوء ناعم. أبحث عن الوجه الذي خلف الوجه.',
+    followers: 21400,
+    following: 208,
+    palette: <Color>[Color(0xFF8E7AB5), Color(0xFF3E315A)],
+    storyScene: PhotoScene.portrait,
+    storyLine: 'ظل واحد يكفي ليبدأ الحكاية.',
+  ),
+  Creator(
+    id: 'adam',
+    name: 'آدم الزهراني',
+    handle: '@adam.frames',
+    emoji: '📷',
+    bio: 'أصور الأفق عندما ينسى الناس أن ينظروا إليه.',
+    followers: 8400,
+    following: 401,
+    palette: <Color>[Color(0xFF6FB7B7), Color(0xFF1F5F5B)],
+    storyScene: PhotoScene.coast,
+    storyLine: 'موجة واحدة، وهدوء طويل.',
+  ),
+  Creator(
+    id: 'sara',
+    name: 'سارة القحطاني',
+    handle: '@sara.shoots',
+    emoji: '🌺',
+    bio: 'تفاصيل صغيرة وألوان لا تمر مرور الكرام.',
+    followers: 6700,
+    following: 187,
+    palette: <Color>[Color(0xFFE98F8F), Color(0xFF8C2F4A)],
+    storyScene: PhotoScene.bloom,
+    storyLine: 'الورد يعرف كيف يبتسم للضوء.',
+  ),
+  Creator(
+    id: 'yusuf',
+    name: 'يوسف العتيبي',
+    handle: '@yusuf.streets',
+    emoji: '🌃',
+    bio: 'شارع، مطر، ونيون. المدينة تكتب نفسها.',
+    followers: 15300,
+    following: 263,
+    palette: <Color>[Color(0xFF77A7D8), Color(0xFF25324E)],
+    storyScene: PhotoScene.neon,
+    storyLine: 'المطر يجعل كل شيء أكثر صدقًا.',
+  ),
+];
+
+List<Post> seedPosts() {
+  return <Post>[
+    Post(
+      id: 'p1',
+      creatorId: 'layan',
+      title: 'ضوء الساعة السابعة',
+      caption:
+          'انتظرت الموجة الأخيرة، وطلعت الشمس كأنها تفتح مصراعها ببطء. هذه اللحظة تستحق أن تبقى.',
+      tags: const <String>['ضوء_ذهبي', 'كورنيش'],
+      category: 'ضوء',
+      scene: PhotoScene.golden,
+      location: 'كورنيش جدة',
+      timeLabel: 'قبل ٤ دقائق',
+      likes: 248,
+      comments: <Comment>[
+        const Comment(
+          id: 'c1',
+          authorId: 'noor',
+          text: 'اللون هذا يجنن، خصوصًا انعكاس الشمس.',
+          timeLabel: 'قبل دقيقتين',
+        ),
+        const Comment(
+          id: 'c2',
+          authorId: 'yusuf',
+          text: 'توقيت مثالي. حسّك بالضوء جميل.',
+          timeLabel: 'قبل دقيقة',
+        ),
+      ],
+    ),
+    Post(
+      id: 'p2',
+      creatorId: 'noor',
+      title: 'بين المرايا',
+      caption: 'الظل كان أطول من الحكاية، فتركت الضوء يختار ملامحه بهدوء.',
+      tags: const <String>['بورتريه', 'ظل_وضوء'],
+      category: 'بورتريه',
+      scene: PhotoScene.portrait,
+      location: 'استوديو النور',
+      timeLabel: 'قبل ١٨ دقيقة',
+      likes: 412,
+      comments: <Comment>[
+        const Comment(
+          id: 'c3',
+          authorId: 'sara',
+          text: 'الهدوء في الصورة واضح جدًا.',
+          timeLabel: 'قبل ١٠ دقائق',
+        ),
+      ],
+    ),
+    Post(
+      id: 'p3',
+      creatorId: 'yusuf',
+      title: 'نيون بعد المطر',
+      caption: 'كل مصباح على الرصيف كان له لون مختلف، وكل لون كان له حكاية.',
+      tags: const <String>['شارع', 'ليل_المدينة'],
+      category: 'شارع',
+      scene: PhotoScene.neon,
+      location: 'وسط البلد',
+      timeLabel: 'قبل ٤٥ دقيقة',
+      likes: 356,
+      comments: <Comment>[
+        const Comment(
+          id: 'c4',
+          authorId: 'layan',
+          text: 'أحسست أنني أمشي في الشارع معك.',
+          timeLabel: 'قبل ٣٠ دقيقة',
+        ),
+      ],
+    ),
+    Post(
+      id: 'p4',
+      creatorId: 'adam',
+      title: 'خط الأفق',
+      caption:
+          'قعدت على الصخر بدون خطة، وانتظرت أن يهدأ كل شيء. البحر رتّب المشهد بدلًا مني.',
+      tags: const <String>['بحر', 'هدوء'],
+      category: 'طبيعة',
+      scene: PhotoScene.coast,
+      location: 'شاطئ الساحل',
+      timeLabel: 'قبل ساعة',
+      likes: 189,
+      comments: <Comment>[],
+    ),
+    Post(
+      id: 'p5',
+      creatorId: 'sara',
+      title: 'صمت الصحراء',
+      caption:
+          'الرمل يحتفظ بآثار الجميع، لكنه يبدو كأنه لم يلمسه أحد. أحب هذا التناقض.',
+      tags: const <String>['العلا', 'صحراء'],
+      category: 'طبيعة',
+      scene: PhotoScene.desert,
+      location: 'العلا',
+      timeLabel: 'قبل ساعتين',
+      likes: 523,
+      comments: <Comment>[
+        const Comment(
+          id: 'c5',
+          authorId: 'adam',
+          text: 'التكوين في النصف السفلي ممتاز.',
+          timeLabel: 'قبل ساعة',
+        ),
+      ],
+    ),
+    Post(
+      id: 'p6',
+      creatorId: 'layan',
+      title: 'تفاصيل لا تُرى',
+      caption:
+          'اقتربت أكثر من المعتاد. أحيانًا تكبر التفاصيل الصغيرة لتصبح المشهد كله.',
+      tags: const <String>['ماكرو', 'تفاصيل'],
+      category: 'تفاصيل',
+      scene: PhotoScene.bloom,
+      location: 'حديقة المنزل',
+      timeLabel: 'قبل ٣ ساعات',
+      likes: 167,
+      comments: <Comment>[],
+    ),
+    Post(
+      id: 'p7',
+      creatorId: 'noor',
+      title: 'ضوء على الجدار',
+      caption:
+          'لم أكن أبحث عن صورة، بل عن مساحة صغيرة أتنفس فيها قبل أن يعود الضوء.',
+      tags: const <String>['ستوديو', 'ضوء_ناعم'],
+      category: 'ضوء',
+      scene: PhotoScene.studio,
+      location: 'غرفة صغيرة',
+      timeLabel: 'أمس',
+      likes: 301,
+      comments: <Comment>[],
+    ),
+    Post(
+      id: 'p8',
+      creatorId: 'adam',
+      title: 'إشارة خضراء',
+      caption:
+          'انتظرت أن يمر أحد، لكن الشارع فضّل أن يبقى فارغًا. أحيانًا الفراغ هو البطل.',
+      tags: const <String>['شارع', 'فراغ'],
+      category: 'شارع',
+      scene: PhotoScene.street,
+      location: 'طريق الملك',
+      timeLabel: 'أمس',
+      likes: 142,
+      comments: <Comment>[],
+    ),
+  ];
+}
+
+List<Reel> seedReels() {
+  return <Reel>[
+    Reel(
+      id: 'r1',
+      creatorId: 'noor',
+      title: 'ريشة ضوء',
+      caption: 'ثلاث ثوانٍ من الغروب قبل أن يختفي. تركت الكاميرا تتنفس.',
+      tag: 'ضوء_ذهبي',
+      scene: PhotoScene.golden,
+      sound: 'نسيم البحر',
+      likes: 1890,
+      comments: <Comment>[
+        const Comment(
+          id: 'rc1',
+          authorId: 'layan',
+          text: 'الحركة في الضوء ساحرة.',
+          timeLabel: 'قبل ٥ دقائق',
+        ),
+      ],
+    ),
+    Reel(
+      id: 'r2',
+      creatorId: 'yusuf',
+      title: 'خطوة في المدينة',
+      caption: 'مشيت خلف الخطوة نفسها حتى صار الشارع ملكي.',
+      tag: 'حياة_المدينة',
+      scene: PhotoScene.neon,
+      sound: 'إيقاع المدينة',
+      likes: 2430,
+      comments: <Comment>[],
+    ),
+    Reel(
+      id: 'r3',
+      creatorId: 'adam',
+      title: 'موجة هادئة',
+      caption: 'الموجة تعود دائمًا، لكنها لا تتكرر بنفس الشكل.',
+      tag: 'بحر',
+      scene: PhotoScene.coast,
+      sound: 'همس الموج',
+      likes: 980,
+      comments: <Comment>[],
+    ),
+    Reel(
+      id: 'r4',
+      creatorId: 'sara',
+      title: 'ظل ووردة',
+      caption: 'قرّبت الكاميرا حتى صارت الوردة مسرحًا كاملًا.',
+      tag: 'تفاصيل',
+      scene: PhotoScene.bloom,
+      sound: 'صوت الورق',
+      likes: 1540,
+      comments: <Comment>[],
+    ),
+  ];
+}
+
+const List<String> exploreCategories = <String>[
+  'الكل',
+  'ضوء',
+  'بورتريه',
+  'شارع',
+  'طبيعة',
+  'تفاصيل',
+];
